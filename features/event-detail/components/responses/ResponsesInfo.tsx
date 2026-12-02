@@ -31,6 +31,7 @@ function ResponsesInfo({ eventId }: ResponsesInfoProps) {
   }
 
   return (
+    // この画面の主役。強調（影と primary の ring）はこのカードにだけ付ける
     <Card className="shadow-primary/10 ring-primary/20 shadow-md">
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-3">

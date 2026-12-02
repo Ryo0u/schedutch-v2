@@ -22,7 +22,7 @@ function ExtractPanel({ eventId }: { eventId: string }) {
   // 回答が無いうちは選べる参加者がいないため、条件入力ではなく何ができる場所かだけを示す
   if (data.users.length === 0) {
     return (
-      <Card className="shadow-primary/10 ring-primary/20 shadow-md">
+      <Card>
         <CardHeader>
           <CardTitle className="text-xl font-black">予定抽出</CardTitle>
           <CardDescription>回答が集まると、全員の都合が合う時間を抽出できます</CardDescription>
@@ -41,7 +41,7 @@ function ExtractPanel({ eventId }: { eventId: string }) {
         : null;
 
   return (
-    <Card className="shadow-primary/10 ring-primary/20 shadow-md">
+    <Card>
       <CardHeader>
         <CardTitle className="text-xl font-black">予定抽出</CardTitle>
         <CardDescription>

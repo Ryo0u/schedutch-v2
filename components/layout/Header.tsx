@@ -5,6 +5,7 @@ import { useTheme } from 'next-themes';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 function Header() {
   const { theme, setTheme } = useTheme();
@@ -20,7 +21,7 @@ function Header() {
         >
           <span className="flex gap-0.5" aria-hidden="true">
             <span className="h-3 w-3 rounded-[3px] bg-blue-400" />
-            <span className="h-3 w-3 rounded-[3px] bg-amber-400" />
+            <span className="h-3 w-3 rounded-[3px] bg-yellow-300" />
             <span className="bg-muted-foreground/40 h-3 w-3 rounded-[3px]" />
           </span>
           <span className="text-foreground text-sm font-bold tracking-tight">Schedutch</span>
@@ -54,9 +55,15 @@ function Header() {
             <span className="sr-only">テーマ切り替え</span>
           </Button>
 
+          {/* LP 以外では各画面の主操作（回答する等）より目立たせないよう控えめにする */}
           <Link
             href="/new"
-            className="border-foreground bg-primary text-primary-foreground focus-visible:ring-ring dark:border-foreground/25 rounded-lg border-2 px-4 py-2 text-sm font-bold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
+            className={cn(
+              'focus-visible:ring-ring rounded-lg px-4 py-2 text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+              isLP
+                ? 'border-foreground bg-primary text-primary-foreground dark:border-foreground/25 border-2 transition-all duration-150 motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none'
+                : 'border-border bg-background hover:bg-muted text-foreground border transition-colors motion-reduce:transition-none',
+            )}
           >
             イベントを作成
           </Link>
