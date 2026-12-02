@@ -17,30 +17,36 @@ import { Separator } from '@/components/ui/separator';
 import { Calendar } from '@/components/ui/calendar';
 import { useState } from 'react';
 import { type DateRange } from 'react-day-picker';
-import { addDays } from 'date-fns';
 import { ja } from 'date-fns/locale';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import { useDeviceType } from '@/hooks/useDeviceType';
 import { useIsClient } from '@/hooks/useIsClient';
-import { buildNewCandidateDates, startOfToday } from '@/features/event-create/lib/candidateDates';
+import { buildNewCandidateDates } from '@/features/event-create/lib/candidateDates';
 import TimeSelect from './TimeSelect';
 
 interface CandidatesFieldsProps {
   control: Control<EventCreateFormData>;
   fields: FieldArrayWithId<EventCreateFormData, 'candidates'>[];
   append: UseFieldArrayAppend<EventCreateFormData, 'candidates'>;
+  selectedDates: DateRange | undefined;
+  onSelectedDatesChange: (range: DateRange | undefined) => void;
+  /** 選択範囲のうち、まだ候補日に追加していない日数 */
+  pendingCount: number;
 }
 
-const CandidatesFields = ({ control, fields, append }: CandidatesFieldsProps) => {
-  // ローカルに選択している日時を一時保存
+const CandidatesFields = ({
+  control,
+  fields,
+  append,
+  selectedDates,
+  onSelectedDatesChange,
+  pendingCount,
+}: CandidatesFieldsProps) => {
+  // ローカルに選択している時間を一時保存
   const [startTime, setStartTime] = useState<string>('06:00');
   const [endTime, setEndTime] = useState<string>('21:00');
-  const [selectedDates, setSelectedDates] = useState<DateRange | undefined>({
-    from: startOfToday(),
-    to: addDays(startOfToday(), 5),
-  });
 
   const device = useDeviceType();
   // useDeviceType は SSR 時に 'desktop' を返すため、そのまま numberOfMonths に渡すと
@@ -64,7 +70,7 @@ const CandidatesFields = ({ control, fields, append }: CandidatesFieldsProps) =>
     });
 
     // 日付選択リセット
-    setSelectedDates(undefined);
+    onSelectedDatesChange(undefined);
   };
 
   return (
@@ -99,7 +105,7 @@ const CandidatesFields = ({ control, fields, append }: CandidatesFieldsProps) =>
                         locale={ja}
                         defaultMonth={selectedDates?.from}
                         selected={selectedDates}
-                        onSelect={setSelectedDates}
+                        onSelect={onSelectedDatesChange}
                         disabled={disabledDates}
                         numberOfMonths={numberOfMonths}
                       />
@@ -135,18 +141,26 @@ const CandidatesFields = ({ control, fields, append }: CandidatesFieldsProps) =>
           </FieldGroup>
         </CardContent>
 
-        <CardFooter className="flex justify-center gap-3">
+        <CardFooter className="flex flex-col items-end gap-3 sm:flex-row sm:items-center sm:justify-center">
           <CardDescription className="text-xs">
             日付と時間を選択したらこちらのボタンを押して候補日を追加してください
           </CardDescription>
-          <Button
-            type="button"
-            onClick={handleAddCandidates}
-            disabled={!selectedDates?.from || !selectedDates?.to}
-          >
-            <Plus />
-            追加
-          </Button>
+          <div className="flex shrink-0 gap-2">
+            {selectedDates && (
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => onSelectedDatesChange(undefined)}
+              >
+                選択を解除
+              </Button>
+            )}
+            {/* 何日分が追加されるかを見せ、選んだだけで追加済みだと思い込むのを防ぐ */}
+            <Button type="button" onClick={handleAddCandidates} disabled={pendingCount === 0}>
+              <Plus />
+              {pendingCount > 0 ? `選んだ${pendingCount}日を追加` : '追加'}
+            </Button>
+          </div>
         </CardFooter>
       </Card>
     </div>

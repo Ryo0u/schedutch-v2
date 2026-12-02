@@ -1,3 +1,5 @@
+import { formatJSTDate } from '@/lib/datetime';
+
 // 放置イベントの自動削除までの保持期間。DB の delete_expired_events() RPC
 // （20260829000000_delete_expired_events.sql）の interval と対応させること。
 // 回答者ゼロなら作成日時から、回答者ありなら最終アクティビティ（max(users.updated_at)）から数える。
@@ -49,4 +51,19 @@ export function getEventDeletionInfo(
   const deletionDate = new Date(anchorMs + retentionDays * MS_PER_DAY);
   const daysLeft = Math.ceil((deletionDate.getTime() - now.getTime()) / MS_PER_DAY);
   return { deletionDate, daysLeft };
+}
+
+/**
+ * 削除予定の案内文を返す。
+ *
+ * 実際の削除は 1 日 1 回の定期実行（Vercel Cron）なので、期限からずれる分は「ごろ」で表す。
+ * 期限を過ぎても次の実行までは残るため、その間は過ぎた期限の日付を添えて「まもなく」と伝える。
+ * 日付を出さないと、いつ消えるか分からず回答の控えを取る判断ができない。
+ */
+export function formatDeletionNotice(deletionDate: Date, daysLeft: number): string {
+  const date = formatJSTDate(deletionDate, { month: 'numeric', day: 'numeric' });
+  if (daysLeft <= 0) {
+    return `保存期限（${date}）を過ぎたため、まもなく自動的に削除されます`;
+  }
+  return `${date}ごろ（あと${daysLeft}日）に自動的に削除されます`;
 }

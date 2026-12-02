@@ -49,14 +49,14 @@ function Header() {
             size="icon"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           >
-            <Sun className="h-4 w-4 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-            <Moon className="absolute h-4 w-4 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+            <Sun className="h-4 w-4 scale-100 rotate-0 transition-all motion-reduce:transition-none dark:scale-0 dark:-rotate-90" />
+            <Moon className="absolute h-4 w-4 scale-0 rotate-90 transition-all motion-reduce:transition-none dark:scale-100 dark:rotate-0" />
             <span className="sr-only">テーマ切り替え</span>
           </Button>
 
           <Link
             href="/new"
-            className="border-foreground bg-primary text-primary-foreground focus-visible:ring-ring dark:border-foreground/25 rounded-lg border-2 px-4 py-2 text-sm font-bold transition-all duration-150 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+            className="border-foreground bg-primary text-primary-foreground focus-visible:ring-ring dark:border-foreground/25 rounded-lg border-2 px-4 py-2 text-sm font-bold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
           >
             イベントを作成
           </Link>
