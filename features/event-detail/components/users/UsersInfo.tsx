@@ -26,13 +26,14 @@ function UsersInfo({ eventId }: UsersInfoProps) {
     return (
       <div className="bg-muted/10 flex flex-col items-center gap-4 rounded-xl border-2 border-dashed py-10 text-center">
         <p className="text-muted-foreground text-sm">まだ回答者がいません</p>
-        <JoinButton eventId={eventId} />
+        {/* 主操作はページ上部の同じボタン。ここは補助なので控えめにして目立つボタンを増やさない */}
+        <JoinButton eventId={eventId} variant="outline" />
       </div>
     );
   }
 
   return (
-    <Card className="shadow-primary/10 ring-primary/20 shadow-md">
+    <Card>
       <CardHeader>
         <div className="flex items-center gap-4">
           <CardTitle className="text-foreground text-xl font-black tracking-tight">
