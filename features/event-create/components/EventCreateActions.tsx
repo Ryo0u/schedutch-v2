@@ -1,6 +1,6 @@
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
-import { Eraser, Plus } from 'lucide-react';
+import { Eraser } from 'lucide-react';
 import { Spinner } from '@/components/ui/spinner';
 
 interface EventCreateActionsProps {
@@ -32,10 +32,7 @@ function EventCreateActions({ isSubmitting, onReset }: EventCreateActionsProps) 
                 作成中...
               </>
             ) : (
-              <>
-                <Plus />
-                作成する
-              </>
+              '作成する'
             )}
           </Button>
         </div>

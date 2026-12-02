@@ -28,3 +28,10 @@ export const buildCandidateListErrorMessage = (errors: CandidateErrors): string 
 
   return CANDIDATE_INVALID_ERROR_MESSAGE;
 };
+
+/**
+ * カレンダーで選んだまま「追加」を押していない日付が残っているときの送信エラー。
+ * 選んだだけで候補日に入ったと思い込み、意図より少ない候補日で作成してしまうのを防ぐ。
+ */
+export const buildPendingCandidatesErrorMessage = (pendingCount: number): string =>
+  `選んだ日付（${pendingCount}日）がまだ候補日に追加されていません。「追加」を押すか、選択を解除してください`;

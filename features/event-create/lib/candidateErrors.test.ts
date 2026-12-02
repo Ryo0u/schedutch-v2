@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   buildCandidateListErrorMessage,
+  buildPendingCandidatesErrorMessage,
   CANDIDATE_INVALID_ERROR_MESSAGE,
   CANDIDATE_TIME_ERROR_MESSAGE,
 } from './candidateErrors';
@@ -56,5 +57,13 @@ describe('buildCandidateListErrorMessage', () => {
 
   it('要素がすべて穴（削除済みインデックス）の場合は null を返す', () => {
     expect(buildCandidateListErrorMessage([undefined, undefined])).toBeNull();
+  });
+});
+
+describe('buildPendingCandidatesErrorMessage', () => {
+  it('未追加の日数を含めて「追加」を促す', () => {
+    expect(buildPendingCandidatesErrorMessage(3)).toBe(
+      '選んだ日付（3日）がまだ候補日に追加されていません。「追加」を押すか、選択を解除してください',
+    );
   });
 });

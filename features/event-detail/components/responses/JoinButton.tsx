@@ -9,9 +9,11 @@ import { useResponseDraft } from '@/features/event-detail/hooks/useResponseDraft
 
 interface JoinButtonProps {
   eventId: string;
+  /** 同じ画面に複数置くときは、主でない方を outline にして目立つボタンを増やさない */
+  variant?: 'default' | 'outline';
 }
 
-export default function JoinButton({ eventId }: JoinButtonProps) {
+export default function JoinButton({ eventId, variant = 'default' }: JoinButtonProps) {
   const { data } = useEvent(eventId);
   const responseDraft = useResponseDraft(eventId);
   const [isOpen, setIsOpen] = useState(false);
@@ -44,7 +46,12 @@ export default function JoinButton({ eventId }: JoinButtonProps) {
 
   return (
     <>
-      <Button size="lg" className="rounded-full px-8 font-bold" onClick={handleJoin}>
+      <Button
+        size="lg"
+        variant={variant}
+        className="rounded-full px-8 font-bold"
+        onClick={handleJoin}
+      >
         予定を回答する
       </Button>
 

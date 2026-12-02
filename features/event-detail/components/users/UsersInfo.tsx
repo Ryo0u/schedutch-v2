@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { useEvent } from '@/features/event-detail/hooks/useEvent';
 import { useUserDialogFlow } from '@/features/event-detail/hooks/useUserDialogFlow';
+import JoinButton from '@/features/event-detail/components/responses/JoinButton';
 import UserComment from './UserComment';
 import UserEditPasswordDialog from './UserEditPasswordDialog';
 import UserEditDialog from './UserEditDialog';
@@ -20,17 +21,19 @@ function UsersInfo({ eventId }: UsersInfoProps) {
 
   if (!data) return null;
 
-  // 参加者がまだいない場合の表示
+  // 参加者がまだいない場合は、次に取る操作（最初の回答）をその場で示す
   if (!data.users || data.users.length === 0) {
     return (
-      <div className="bg-muted/10 rounded-xl border-2 border-dashed py-10 text-center">
+      <div className="bg-muted/10 flex flex-col items-center gap-4 rounded-xl border-2 border-dashed py-10 text-center">
         <p className="text-muted-foreground text-sm">まだ回答者がいません</p>
+        {/* 主操作はページ上部の同じボタン。ここは補助なので控えめにして目立つボタンを増やさない */}
+        <JoinButton eventId={eventId} variant="outline" />
       </div>
     );
   }
 
   return (
-    <Card className="shadow-primary/10 ring-primary/20 shadow-md">
+    <Card>
       <CardHeader>
         <div className="flex items-center gap-4">
           <CardTitle className="text-foreground text-xl font-black tracking-tight">
@@ -62,10 +65,11 @@ function UsersInfo({ eventId }: UsersInfoProps) {
                 </div>
               </div>
 
-              <div className="flex items-center gap-1">
+              {/* 編集のつもりで削除を押さないよう、押せる範囲と間隔を確保する */}
+              <div className="flex shrink-0 items-center gap-3">
                 <Button
                   variant="ghost"
-                  size="sm"
+                  size="icon-lg"
                   aria-label={`${user.name}を編集`}
                   onClick={() => startEdit(user)}
                 >
@@ -73,7 +77,7 @@ function UsersInfo({ eventId }: UsersInfoProps) {
                 </Button>
                 <Button
                   variant="ghost"
-                  size="sm"
+                  size="icon-lg"
                   aria-label={`${user.name}を削除`}
                   onClick={() => startDelete(user)}
                 >

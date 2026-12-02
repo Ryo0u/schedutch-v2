@@ -57,9 +57,8 @@ function CandidateList({ control, fields, remove }: CandidateListProps) {
             <EmptyList />
           ) : (
             <Field>
-              <FieldLabel className={errors.candidates ? 'text-destructive' : ''}>
-                候補日一覧
-              </FieldLabel>
+              {/* 未追加の警告など候補日欄（入力側）のエラーでは一覧を赤くしない */}
+              <FieldLabel className={errorMessage ? 'text-destructive' : ''}>候補日一覧</FieldLabel>
               <FieldContent>
                 <ItemGroup className="grid grid-cols-2 justify-center gap-4 sm:grid-cols-4">
                   {sortedFields.map((item) => {
@@ -79,8 +78,8 @@ function CandidateList({ control, fields, remove }: CandidateListProps) {
                           <Button
                             type="button"
                             variant="ghost"
-                            size="icon"
-                            className="text-destructive hover:bg-destructive/10 h-7 w-7"
+                            size="icon-lg"
+                            className="text-destructive hover:bg-destructive/10"
                             aria-label={`${format(new Date(item.date), 'MM/dd (eee)', { locale: ja })}の候補日を削除`}
                             onClick={() => remove(actualIndex)}
                           >
