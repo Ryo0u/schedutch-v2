@@ -23,7 +23,7 @@
 
 リンクカード（OGP）用に、`app/event/[id]/page.tsx` の `generateMetadata` がサーバー側で `getEventTitle` によりイベントのタイトルだけを取得し、`title`（`<イベント名> | schedutch`）と `openGraph` に流す。description は固定文で、コメント本文は URL 転送先で内容が見えないよう載せない。イベントが存在しない場合・取得に失敗した場合は `app/layout.tsx` の既定メタデータにフォールバックする。
 
-`EventInfo` は自動削除予定日も表示する（`features/event-detail/lib/deletion.ts`）。削除ロジックは DB の `delete_expired_events` RPC と揃えており、残り3日以内・期限超過は日付を出さず「まもなく自動的に削除されます」と表示する。削除の仕組み自体は → [database.md](database.md#自動削除)。
+`EventInfo` は自動削除予定日も表示する（`features/event-detail/lib/deletion.ts`）。削除ロジックは DB の `delete_expired_events` RPC と揃えており、削除は 1 日 1 回の定期実行なので「9/30ごろ（あと3日）」のように日付を「ごろ」で出す。期限を過ぎて実行待ちのあいだは「保存期限（9/30）を過ぎたため、まもなく自動的に削除されます」と過ぎた期限を添える（`formatDeletionNotice`）。残り3日以内と期限超過は、見落とさないよう警告色（`text-destructive`）の太字にする。削除の仕組み自体は → [database.md](database.md#自動削除)。
 
 ## 回答フロー（新規参加）
 
