@@ -83,7 +83,7 @@ function ExtractPanel({ eventId }: { eventId: string }) {
               抽出結果
               <Button
                 variant="ghost"
-                size="icon-xs"
+                size="icon-sm"
                 aria-label="抽出結果をコピー"
                 disabled={extract.extractedBlocks.length === 0}
                 onClick={() => copy(formatExtractedBlocks(extract.extractedBlocks))}

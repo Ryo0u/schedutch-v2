@@ -26,7 +26,7 @@ function UserComment({ comment }: UserCommentProps) {
   // 溢れた分は同じPopoverで読ませる（コメントが長くても行が伸びず、操作ボタンを押し出さない）
   const trigger =
     device === 'mobile' ? (
-      <Button variant="ghost">
+      <Button variant="ghost" size="icon-lg" aria-label="コメントを表示">
         <MessageCircle className="text-accent-foreground h-4 w-4" />
       </Button>
     ) : (

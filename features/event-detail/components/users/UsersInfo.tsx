@@ -62,10 +62,11 @@ function UsersInfo({ eventId }: UsersInfoProps) {
                 </div>
               </div>
 
-              <div className="flex items-center gap-1">
+              {/* 編集のつもりで削除を押さないよう、押せる範囲と間隔を確保する */}
+              <div className="flex shrink-0 items-center gap-3">
                 <Button
                   variant="ghost"
-                  size="sm"
+                  size="icon-lg"
                   aria-label={`${user.name}を編集`}
                   onClick={() => startEdit(user)}
                 >
@@ -73,7 +74,7 @@ function UsersInfo({ eventId }: UsersInfoProps) {
                 </Button>
                 <Button
                   variant="ghost"
-                  size="sm"
+                  size="icon-lg"
                   aria-label={`${user.name}を削除`}
                   onClick={() => startDelete(user)}
                 >

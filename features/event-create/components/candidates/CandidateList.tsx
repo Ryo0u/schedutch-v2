@@ -79,8 +79,8 @@ function CandidateList({ control, fields, remove }: CandidateListProps) {
                           <Button
                             type="button"
                             variant="ghost"
-                            size="icon"
-                            className="text-destructive hover:bg-destructive/10 h-7 w-7"
+                            size="icon-lg"
+                            className="text-destructive hover:bg-destructive/10"
                             aria-label={`${format(new Date(item.date), 'MM/dd (eee)', { locale: ja })}の候補日を削除`}
                             onClick={() => remove(actualIndex)}
                           >
