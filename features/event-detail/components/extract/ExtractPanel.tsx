@@ -19,6 +19,27 @@ function ExtractPanel({ eventId }: { eventId: string }) {
 
   if (!data) return null;
 
+  // 回答が無いうちは選べる参加者がいないため、条件入力ではなく何ができる場所かだけを示す
+  if (data.users.length === 0) {
+    return (
+      <Card className="shadow-primary/10 ring-primary/20 shadow-md">
+        <CardHeader>
+          <CardTitle className="text-xl font-black">予定抽出</CardTitle>
+          <CardDescription>回答が集まると、全員の都合が合う時間を抽出できます</CardDescription>
+        </CardHeader>
+      </Card>
+    );
+  }
+
+  const extractDisabledReason =
+    extract.activeTab === 'people'
+      ? extract.selectedUserIds.size === 0
+        ? '参加者を1人以上選んでください'
+        : null
+      : extract.selectedHeadcounts.size === 0
+        ? '人数を選んでください'
+        : null;
+
   return (
     <Card className="shadow-primary/10 ring-primary/20 shadow-md">
       <CardHeader>
@@ -65,16 +86,21 @@ function ExtractPanel({ eventId }: { eventId: string }) {
             </Button>
             <Button
               onClick={extract.handleExtractSlots}
-              disabled={
-                extract.activeTab === 'people'
-                  ? extract.selectedUserIds.size === 0
-                  : extract.selectedHeadcounts.size === 0
-              }
+              disabled={extractDisabledReason !== null}
+              aria-describedby={extractDisabledReason ? 'extract-disabled-reason' : undefined}
               className="flex-2"
             >
               抽出する
             </Button>
           </div>
+          {/* 押せない理由をボタンの近くに出す（無効なボタンだけでは何が足りないか分からないため） */}
+          <p
+            id="extract-disabled-reason"
+            aria-live="polite"
+            className="text-muted-foreground mt-2 min-h-4 text-right text-xs"
+          >
+            {extractDisabledReason}
+          </p>
         </div>
 
         <div className="flex flex-1 flex-col gap-3">

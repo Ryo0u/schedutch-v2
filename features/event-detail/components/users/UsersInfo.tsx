@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { useEvent } from '@/features/event-detail/hooks/useEvent';
 import { useUserDialogFlow } from '@/features/event-detail/hooks/useUserDialogFlow';
+import JoinButton from '@/features/event-detail/components/responses/JoinButton';
 import UserComment from './UserComment';
 import UserEditPasswordDialog from './UserEditPasswordDialog';
 import UserEditDialog from './UserEditDialog';
@@ -20,11 +21,12 @@ function UsersInfo({ eventId }: UsersInfoProps) {
 
   if (!data) return null;
 
-  // 参加者がまだいない場合の表示
+  // 参加者がまだいない場合は、次に取る操作（最初の回答）をその場で示す
   if (!data.users || data.users.length === 0) {
     return (
-      <div className="bg-muted/10 rounded-xl border-2 border-dashed py-10 text-center">
+      <div className="bg-muted/10 flex flex-col items-center gap-4 rounded-xl border-2 border-dashed py-10 text-center">
         <p className="text-muted-foreground text-sm">まだ回答者がいません</p>
+        <JoinButton eventId={eventId} />
       </div>
     );
   }

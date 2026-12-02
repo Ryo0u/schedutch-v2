@@ -13,7 +13,7 @@
 | セクション | 実装 | 内容 |
 |---|---|---|
 | イベント情報 | `components/event/EventInfo.tsx` | タイトル・コメント・日付範囲・候補日件数・回答者数・自動削除予定日 |
-| 参加者一覧 | `components/users/UsersInfo.tsx` | 回答者の一覧と編集・削除の入り口 |
+| 参加者一覧 | `components/users/UsersInfo.tsx` | 回答者の一覧と編集・削除の入り口。0 件のときは空表示に「予定を回答する」（`JoinButton`）を置く |
 | 予定一覧 | `components/responses/ResponsesInfo.tsx` | 全員の回答をグリッド表示 |
 | 予定抽出 | `components/extract/ExtractPanel.tsx` | 条件抽出（→ [extract.md](extract.md)） |
 
