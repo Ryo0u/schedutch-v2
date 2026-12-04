@@ -12,11 +12,11 @@ interface ResponsesDayFieldsProps {
  * スマホ向けに 1 日分の回答を 30 分 1 行で縦に並べる。
  *
  * 塗るセルは touch-none でなぞり操作に使うため、その上ではフォームを縦スクロールできない。
- * 左の時刻ラベル列と右の余白はタッチ操作を奪わず、スクロール用の領域として残す。
+ * 左の時刻ラベル列と右の余白（StatusToggle の列）はタッチ操作を奪わず、スクロール用の領域として残す。
  */
 function ResponsesDayFields({ candidateId, responseMap }: ResponsesDayFieldsProps) {
   return (
-    <div className="space-y-1 pr-8">
+    <div className="min-w-0 flex-1 space-y-1">
       {TIME_OPTIONS.map((time) => {
         const slotInfo = responseMap[responseSlotKey(candidateId, time)];
         // 候補日の時間範囲外は描画しない

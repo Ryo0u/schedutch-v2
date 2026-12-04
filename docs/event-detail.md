@@ -54,9 +54,9 @@
 
 - 上部の `ToggleGroup` で塗るステータスを選択: `ok` = 参加（⚫︎ 青）/ `maybe` = 未定（▲ 黄）/ `ng` = 不参加（✖︎ 灰）。
 - PC・タブレット（`components/form/ResponsesGridFields.tsx`）: 候補日ごとのテーブルに `TIME_OPTIONS` の 30 分刻みで列が並び、候補の時間範囲外のセルは無効表示。
-- スマホ（`components/form/ResponsesDayFields.tsx`）: 1 日ずつ、30 分 1 行で縦に並べる。候補の時間範囲外の行は描画しない。塗るセルは `touch-none` でなぞり操作に使うため、縦スクロールは左の時刻ラベル列か右の余白で行う。
-  - 候補日が 2 日以上のときは `components/form/CandidateDaySwitchActions.tsx` で日付を切り替える。前日・翌日ボタンのほか、日付ラベルから Popover のカレンダーを開いて任意の候補日へ移動できる（候補日以外は選択不可。サイドナビのカレンダーと `lib/candidateDates.ts` を共用）。
-  - 候補日が 2 日以上のときは「一覧を見る」で、入力の途中でもいつでも全日の縮小グリッド（`ResponsesOverviewList.tsx`）を開ける。行をタップするとその日の入力に移る。
+- スマホ（`components/form/ResponsesDayFields.tsx`）: 1 日ずつ、30 分 1 行で縦に並べる。候補の時間範囲外の行は描画しない。塗るセルは `touch-none` でなぞり操作に使うため、縦スクロールは左の時刻ラベル列か右の余白で行う。塗るステータスの切り替えは右の余白に縦に並べ、スクロールに追従させる。
+  - 候補日が 2 日以上のときは、上部の日付（`components/form/CandidateDayPickerButton.tsx`）から Popover のカレンダーを開き、任意の候補日へ移動できる（候補日以外は選択不可。サイドナビのカレンダーと `lib/candidateDates.ts` を共用）。最終行の下の前後ボタン（`components/form/CandidateDaySwitchActions.tsx`）では前後の候補日に切り替わり、日付の位置までスクロールする。
+  - 候補日が 2 日以上のときは「一覧」で、入力の途中でもいつでも全日の縮小グリッド（`ResponsesOverviewList.tsx`）を開ける。行をタップするとその日の入力に移る。
 - マウス・タッチ・ペンのいずれも、セルを押してなぞると連続して塗れる（Pointer Events。`elementFromPoint` + `data-index` でセル特定）。グリッドの外に出ても、離すまでは戻れば続きを塗れる。
 - 表示の切り替えは `ResponsesFields.tsx` が行い、フォームの状態（`responses`）・塗り操作（`useResponseDrag`）・下書きは画面幅によらず共通。
 
