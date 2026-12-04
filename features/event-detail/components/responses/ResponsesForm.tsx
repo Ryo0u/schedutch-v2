@@ -9,12 +9,10 @@ import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import UserInfoFields from '../form/UserInfoFields';
 import ResponsesFields from '../form/ResponsesFields';
-import UnsavedChangesDialog from '../shared/UnsavedChangesDialog';
 import { type Candidate } from '@/features/event-detail/types';
 import { type UserFormData, userFormSchema } from '@/features/event-detail/schema';
 import { useSaveResponses } from '@/features/event-detail/hooks/useEventMutations';
 import { buildInitialResponses, toResponseInputs } from '@/features/event-detail/lib/responses';
-import { useDirtyCloseGuard } from '@/features/event-detail/hooks/useDirtyCloseGuard';
 import { useResponseDraft } from '@/features/event-detail/hooks/useResponseDraft';
 
 interface ResponsesFormProps {
@@ -82,13 +80,6 @@ function ResponsesForm({ eventId, data, onOpenChange }: ResponsesFormProps) {
     });
   }, [isDirty, form, responseDraft]);
 
-  const closeGuard = useDirtyCloseGuard({
-    isDirty,
-    onOpenChange,
-    // 閉じればこのツリーごと破棄されるため、入力を戻す必要はない
-    onDiscard: responseDraft.clear,
-  });
-
   const onSubmit = async (values: UserFormData) => {
     try {
       const formattedResponses = toResponseInputs(values.responses);
@@ -128,16 +119,17 @@ function ResponsesForm({ eventId, data, onOpenChange }: ResponsesFormProps) {
         </p>
       )}
 
-      {/* スマホは固定領域を小さくするため 1 段にし、キャンセルは右上の × に任せる */}
+      {/* 「閉じる」は × と同じく下書きを残す。破棄は次に開いたときの ResponseDraftDialog で選べる。
+          スマホは固定領域を小さくするため 1 段にし、閉じる操作は右上の × に任せる */}
       <DialogFooter className="m-0 flex-row p-3 sm:m-3 sm:p-4">
         <Button
           size="lg"
           variant="ghost"
           type="button"
           className="hidden sm:inline-flex"
-          onClick={closeGuard.requestClose}
+          onClick={() => onOpenChange(false)}
         >
-          キャンセル
+          閉じる
         </Button>
         <Button
           size="lg"
@@ -150,8 +142,6 @@ function ResponsesForm({ eventId, data, onOpenChange }: ResponsesFormProps) {
           {saveResponses.isPending ? '登録中...' : '登録する'}
         </Button>
       </DialogFooter>
-
-      <UnsavedChangesDialog {...closeGuard.confirm} />
     </>
   );
 }
