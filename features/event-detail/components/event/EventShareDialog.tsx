@@ -26,7 +26,9 @@ interface DialogProps {
 function EventShareDialog({ open, onOpenChange }: DialogProps) {
   const { copied, copy } = useCopyToClipboard();
 
-  const eventUrl = typeof window !== 'undefined' ? window.location.href : '';
+  // サイドナビで移動すると URL に #セクション名 が付くため、共有する URL には含めない
+  const eventUrl =
+    typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '';
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
