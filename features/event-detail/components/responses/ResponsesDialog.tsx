@@ -24,8 +24,8 @@ function ResponsesDialog({ eventId, data, open, onOpenChange }: ResponsesDialogP
   return (
     // 背景クリックでは閉じない。閉じる操作の扱いは ResponsesForm 側に集約している
     <Dialog open={open} onOpenChange={onOpenChange} disablePointerDismissal>
-      <DialogContent className="flex max-h-[92svh] max-w-[95vw] flex-col overflow-hidden p-0 sm:max-h-[90vh] md:max-w-2xl lg:max-w-6xl">
-        <DialogHeader className="shrink-0 p-4 pb-2 text-center sm:p-6 sm:pb-2">
+      <DialogContent className="flex max-h-[92svh] max-w-[95vw] flex-col gap-0 overflow-hidden p-0 sm:max-h-[90vh] sm:gap-4 md:max-w-2xl lg:max-w-6xl">
+        <DialogHeader className="shrink-0 p-4 text-center sm:p-6 sm:pb-2">
           <DialogTitle className="text-xl font-black">予定を回答する</DialogTitle>
           {/* スマホは固定領域を小さくするため見た目だけ隠す（各入力欄のラベルと内容が重なる） */}
           <DialogDescription className="sr-only sm:not-sr-only">

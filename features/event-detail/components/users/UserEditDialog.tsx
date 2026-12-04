@@ -90,8 +90,8 @@ function UserEditDialog({ eventId, data, password, open, onOpenChange }: UserEdi
 
   return (
     <Dialog open={open} onOpenChange={closeGuard.handleOpenChange} disablePointerDismissal>
-      <DialogContent className="flex max-h-[92svh] max-w-[95vw] flex-col overflow-hidden p-0 sm:max-h-[90vh] md:max-w-2xl lg:max-w-6xl">
-        <DialogHeader className="shrink-0 p-4 pb-2 text-center sm:p-6 sm:pb-2">
+      <DialogContent className="flex max-h-[92svh] max-w-[95vw] flex-col gap-0 overflow-hidden p-0 sm:max-h-[90vh] sm:gap-4 md:max-w-2xl lg:max-w-6xl">
+        <DialogHeader className="shrink-0 p-4 text-center sm:p-6 sm:pb-2">
           <DialogTitle className="text-xl font-black">
             {data.user.name} の回答を編集する
           </DialogTitle>
@@ -124,7 +124,7 @@ function UserEditDialog({ eventId, data, password, open, onOpenChange }: UserEdi
         </form>
 
         {/* スマホは固定領域を小さくするため 1 段にし、キャンセルは右上の × に任せる */}
-        <DialogFooter className="m-0 flex-row p-3 sm:m-3 sm:p-4">
+        <DialogFooter className="m-0 flex-row px-6 py-3 sm:m-3 sm:p-4">
           <Button
             size="lg"
             variant="ghost"
