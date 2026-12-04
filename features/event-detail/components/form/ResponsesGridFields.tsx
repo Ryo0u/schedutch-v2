@@ -3,25 +3,17 @@ import { cn } from '@/lib/utils';
 import { formatJSTCandidateDateLabel } from '@/lib/datetime';
 import { STATUS_META } from '@/features/event-detail/lib/status';
 import { responseSlotKey, type ResponseSlotMap } from '@/features/event-detail/lib/responses';
-import type { ResponseCellHandlers } from '@/features/event-detail/hooks/useResponseDrag';
 import type { Candidate } from '@/features/event-detail/types';
 
 interface ResponsesGridFieldsProps {
   candidates: Pick<Candidate, 'id' | 'start_time'>[];
   responseMap: ResponseSlotMap;
-  cellHandlers: ResponseCellHandlers;
-  onTouchMove: (e: React.TouchEvent) => void;
 }
 
 /** PC・タブレット向けの回答グリッド。全候補日を横 1 行ずつ並べて見渡せるようにする */
-function ResponsesGridFields({
-  candidates,
-  responseMap,
-  cellHandlers,
-  onTouchMove,
-}: ResponsesGridFieldsProps) {
+function ResponsesGridFields({ candidates, responseMap }: ResponsesGridFieldsProps) {
   return (
-    <div className="w-full overflow-x-auto pb-5" onTouchMove={onTouchMove}>
+    <div className="w-full overflow-x-auto pb-5">
       {candidates.map((candidate) => {
         const dateKey = formatJSTCandidateDateLabel(candidate.start_time);
 
@@ -74,7 +66,6 @@ function ResponsesGridFields({
                     <td
                       key={timeOption}
                       data-index={slotInfo.index}
-                      {...cellHandlers(slotInfo.index)}
                       className={cn(
                         'cursor-pointer touch-none border border-b border-l text-center transition-all select-none',
                         meta?.inputCellClass,
