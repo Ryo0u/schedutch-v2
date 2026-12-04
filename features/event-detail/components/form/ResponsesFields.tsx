@@ -1,5 +1,6 @@
 import { type Control, type FieldValues, useFieldArray } from 'react-hook-form';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ChevronLeft, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useDeviceType } from '@/hooks/useDeviceType';
@@ -8,6 +9,7 @@ import { useResponseDrag } from '@/features/event-detail/hooks/useResponseDrag';
 import StatusToggle from './StatusToggle';
 import ResponsesGridFields from './ResponsesGridFields';
 import ResponsesDayFields from './ResponsesDayFields';
+import CandidateDayPickerButton from './CandidateDayPickerButton';
 import CandidateDaySwitchActions from './CandidateDaySwitchActions';
 import ResponsesOverviewList from './ResponsesOverviewList';
 import type { Candidate, ResponseStatus } from '@/features/event-detail/types';
@@ -41,32 +43,30 @@ function ResponsesFields<T extends FormWithResponses>({ control, data }: Respons
   const isMobile = useDeviceType() === 'mobile';
 
   const responseMap = buildResponseSlotMap(fields);
-  const { containerHandlers, handleTouchMove, cellHandlers } = useResponseDrag(
-    fields,
-    update,
-    currentState,
-  );
+  const { containerHandlers } = useResponseDrag(fields, update, currentState);
+  const dayTopRef = useRef<HTMLDivElement>(null);
 
   if (!isMobile) {
     return (
       <div className="w-full select-none" {...containerHandlers}>
         <StatusToggle value={currentState} onChange={setCurrentState} />
-        <ResponsesGridFields
-          candidates={data.candidates}
-          responseMap={responseMap}
-          cellHandlers={cellHandlers}
-          onTouchMove={handleTouchMove}
-        />
+        <ResponsesGridFields candidates={data.candidates} responseMap={responseMap} />
       </div>
     );
   }
 
   const hasMultipleDays = data.candidates.length > 1;
 
+  const handleDaySwitch = (candidateId: string) => {
+    // 日によって行数が違うため、切り替え先の日を描画してからスクロール位置を決める
+    flushSync(() => setActiveCandidateId(candidateId));
+    dayTopRef.current?.scrollIntoView({ block: 'start' });
+  };
+
   if (overviewOpen) {
     return (
       <div className="space-y-3">
-        <Button type="button" variant="outline" size="sm" onClick={() => setOverviewOpen(false)}>
+        <Button type="button" variant="accent" size="sm" onClick={() => setOverviewOpen(false)}>
           <ChevronLeft />
           入力に戻る
         </Button>
@@ -85,38 +85,37 @@ function ResponsesFields<T extends FormWithResponses>({ control, data }: Respons
   return (
     <div className="w-full select-none" {...containerHandlers}>
       {hasMultipleDays && (
-        <CandidateDaySwitchActions
-          candidates={data.candidates}
-          activeId={activeCandidateId}
-          onChange={setActiveCandidateId}
-        />
-      )}
-      {/*
-        「一覧を見る」は StatusToggle と同じ行に見せつつ、スクロールでは流す。
-        高さ 0 の枠に置いて StatusToggle の行に重ね、追従させるのは StatusToggle だけにする
-        （追従する領域が大きいとセルが見にくくなるため）
-      */}
-      {hasMultipleDays && (
-        <div className="relative z-30 mt-3 h-0">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="absolute top-0 left-0"
-            onClick={() => setOverviewOpen(true)}
-          >
+        <div
+          ref={dayTopRef}
+          className="mb-4 flex scroll-mt-4 flex-wrap items-center justify-between gap-2"
+        >
+          <CandidateDayPickerButton
+            candidates={data.candidates}
+            activeId={activeCandidateId}
+            onChange={setActiveCandidateId}
+          />
+          <Button type="button" variant="accent" onClick={() => setOverviewOpen(true)}>
             <List />
-            一覧を見る
+            一覧
           </Button>
         </div>
       )}
-      <StatusToggle value={currentState} onChange={setCurrentState} />
-      <ResponsesDayFields
-        candidateId={activeCandidateId}
-        responseMap={responseMap}
-        cellHandlers={cellHandlers}
-        onTouchMove={handleTouchMove}
-      />
+      <div className="flex gap-2">
+        <ResponsesDayFields candidateId={activeCandidateId} responseMap={responseMap} />
+        <div className="w-14 shrink-0">
+          <StatusToggle value={currentState} onChange={setCurrentState} orientation="vertical" />
+        </div>
+      </div>
+      {/* 1 日分を塗り終えた位置で切り替えられるよう、最終行の下に置く */}
+      {hasMultipleDays && (
+        <div className="mt-4">
+          <CandidateDaySwitchActions
+            candidates={data.candidates}
+            activeId={activeCandidateId}
+            onChange={handleDaySwitch}
+          />
+        </div>
+      )}
     </div>
   );
 }

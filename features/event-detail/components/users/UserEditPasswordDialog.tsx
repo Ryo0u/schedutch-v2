@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -33,6 +34,7 @@ function UserEditPasswordDialog({
   onConfirm,
 }: UserEditPasswordDialogProps) {
   const verifyPassword = useVerifyUserPassword();
+  const passwordId = useId();
   const { password, setPassword, isSubmitting, errorMsg, canSubmit, confirm } = usePasswordConfirm({
     open,
   });
@@ -64,8 +66,9 @@ function UserEditPasswordDialog({
           </DialogHeader>
 
           <Field className="mb-5" data-invalid={!!errorMsg}>
-            <FieldLabel>パスワード</FieldLabel>
+            <FieldLabel htmlFor={passwordId}>パスワード</FieldLabel>
             <Input
+              id={passwordId}
               autoFocus
               value={password}
               onChange={(e) => setPassword(e.target.value)}

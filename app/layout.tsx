@@ -42,6 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
+      data-scroll-behavior="smooth"
       className={`${notoSansJP.variable} ${zenKakuGothicNew.variable} ${ibmPlexMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >

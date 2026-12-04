@@ -92,7 +92,11 @@ function MenuButton({ eventId }: MenuProps) {
         open={openDialog === 'eventEdit'}
         onOpenChange={closeDialog}
       />
-      <EventShareDialog open={openDialog === 'eventShare'} onOpenChange={closeDialog} />
+      <EventShareDialog
+        eventId={eventId}
+        open={openDialog === 'eventShare'}
+        onOpenChange={closeDialog}
+      />
       <EventDeleteWarningDialog
         open={openDialog === 'eventDeleteWarning'}
         onOpenChange={closeDialog}

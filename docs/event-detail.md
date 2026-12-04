@@ -17,7 +17,7 @@
 | 予定一覧 | `components/responses/ResponsesInfo.tsx` | 全員の回答をグリッド表示 |
 | 予定抽出 | `components/extract/ExtractPanel.tsx` | 条件抽出（→ [extract.md](extract.md)） |
 
-予定一覧・予定抽出は `ExtractSlotsProvider`（Context）で包まれ、抽出結果のハイライト状態を共有する。画面幅 lg 以上ではサイドナビ（`EventSideNav`）を表示する。本文と同じ `flex` コンテナ内で `sticky` 配置され、本文の左に並ぶ。
+予定一覧・予定抽出は `ExtractSlotsProvider`（Context）で包まれ、抽出結果のハイライト状態を共有する。画面幅 lg 以上ではサイドナビ（`EventSideNav`）を表示する。本文と同じ `flex` コンテナ内で `sticky` 配置され、本文の左に並ぶ。項目は各セクションへのページ内リンクで、現在地は `IntersectionObserver` で判定する（`sidebar/hooks/useNavScroll.ts`）。ヘッダー直下の帯に入っている一番上のセクション・候補日を現在地とし、ページ末尾では「集計・抽出」を現在地とする。
 
 サイドナビの「予定一覧」アコーディオンを開くと、候補日一覧を `CandidateList.tsx` がカレンダー形式（`components/ui/calendar.tsx`）で表示する。候補日以外の日付は選択不可、スクロール中の現在アクティブな候補日はハイライトされ表示月も自動追従する。候補日をクリックすると該当セクションへ `scrollIntoView` する。
 
@@ -39,26 +39,25 @@
 他の参加者の回答を見るために一度ダイアログを閉じても、入力をやり直さずに済むようにしている。
 
 - 背景クリックでは閉じない（`disablePointerDismissal`）。
-- × と Esc は確認なしで閉じる。入力は下書きとして残るため失われない。
-- スマホ幅では入力領域を広く取るため、フッターのキャンセルボタンを出さず（閉じるのは右上の ×）、ボタンを 1 段に並べる。編集ダイアログもキャンセルボタンを出さない点は同じ。
-- キャンセルボタンは破棄の意思表示として扱い、未保存の変更があれば `shared/UnsavedChangesDialog.tsx` で確認する（`hooks/useDirtyCloseGuard.ts`）。
+- ×・Esc・フッターの「閉じる」は、いずれも確認なしで閉じる。入力は下書きとして残るため失われない。
+- スマホ幅では入力領域を広く取るため、フッターの「閉じる」を出さない（閉じるのは右上の ×）。編集ダイアログの「キャンセル」も同様。
 - 下書きは `hooks/useResponseDraft.ts` が sessionStorage に保存する。入力が始まってから（`isDirty`）500ms のデバウンスで書き込み、閉じる直前に書き切る。
 - 入力中はフッター上部に「入力内容は自動で保存されます」と表示する。閉じても消えないことを、閉じる前に伝えるため。
 - 下書きが残っている状態で回答ダイアログを開こうとすると、`responses/ResponseDraftDialog.tsx` が先に出て、続きから入力するか最初から入力するかを選ばせる。黙って復元すると、書き直したい人が一度開いてから破棄する遠回りを強いられるため。
-- 下書きは送信成功時と、「最初から入力する」「破棄して閉じる」を選んだときに削除する。
+- 下書きは送信成功時と、「最初から入力する」を選んだときに削除する。
 - パスワードは下書きに含めないため、復元後も入力し直す必要がある。
 - 保存形式の検証は `lib/responseDraft.ts`。版数違い・壊れた JSON・現在の候補日に無い `candidate_id` を含むものは復元せず破棄する。
 
-参加者の編集（`UserEditDialog`）はサーバーの現在値が正なので下書きの対象外。こちらは × と Esc でも破棄確認を挟む。
+参加者の編集（`UserEditDialog`）はサーバーの現在値が正なので下書きの対象外。閉じると変更が失われるため、×・Esc・「キャンセル」のいずれでも、未保存の変更があれば `shared/UnsavedChangesDialog.tsx` で確認する（`hooks/useDirtyCloseGuard.ts`）。
 
 ### 回答グリッドの操作（新規・編集で共用）
 
 - 上部の `ToggleGroup` で塗るステータスを選択: `ok` = 参加（⚫︎ 青）/ `maybe` = 未定（▲ 黄）/ `ng` = 不参加（✖︎ 灰）。
 - PC・タブレット（`components/form/ResponsesGridFields.tsx`）: 候補日ごとのテーブルに `TIME_OPTIONS` の 30 分刻みで列が並び、候補の時間範囲外のセルは無効表示。
-- スマホ（`components/form/ResponsesDayFields.tsx`）: 1 日ずつ、30 分 1 行で縦に並べる。候補の時間範囲外の行は描画しない。塗るセルは `touch-none` でなぞり操作に使うため、縦スクロールは左の時刻ラベル列か右の余白で行う。
-  - 候補日が 2 日以上のときは `components/form/CandidateDaySwitchActions.tsx` で日付を切り替える。前日・翌日ボタンのほか、日付ラベルから Popover のカレンダーを開いて任意の候補日へ移動できる（候補日以外は選択不可。サイドナビのカレンダーと `lib/candidateDates.ts` を共用）。
-  - 候補日が 2 日以上のときは「一覧を見る」で、入力の途中でもいつでも全日の縮小グリッド（`ResponsesOverviewList.tsx`）を開ける。行をタップするとその日の入力に移る。
-- PC はマウスドラッグ、スマホはタッチスワイプ（`elementFromPoint` + `data-index` でセル特定）で連続して塗れる。
+- スマホ（`components/form/ResponsesDayFields.tsx`）: 1 日ずつ、30 分 1 行で縦に並べる。候補の時間範囲外の行は描画しない。塗るセルは `touch-none` でなぞり操作に使うため、縦スクロールは左の時刻ラベル列か右の余白で行う。塗るステータスの切り替えは右の余白に縦に並べ、スクロールに追従させる。
+  - 候補日が 2 日以上のときは、上部の日付（`components/form/CandidateDayPickerButton.tsx`）から Popover のカレンダーを開き、任意の候補日へ移動できる（候補日以外は選択不可。サイドナビのカレンダーと `lib/candidateDates.ts` を共用）。最終行の下の前後ボタン（`components/form/CandidateDaySwitchActions.tsx`）では前後の候補日に切り替わり、日付の位置までスクロールする。
+  - 候補日が 2 日以上のときは「一覧」で、入力の途中でもいつでも全日の縮小グリッド（`ResponsesOverviewList.tsx`）を開ける。行をタップするとその日の入力に移る。
+- マウス・タッチ・ペンのいずれも、セルを押してなぞると連続して塗れる（Pointer Events。`elementFromPoint` + `data-index` でセル特定）。グリッドの外に出ても、離すまでは戻れば続きを塗れる。
 - 表示の切り替えは `ResponsesFields.tsx` が行い、フォームの状態（`responses`）・塗り操作（`useResponseDrag`）・下書きは画面幅によらず共通。
 
 ## 参加者の編集・削除
@@ -81,7 +80,7 @@
 | 操作 | ダイアログ | RPC | 備考 |
 |---|---|---|---|
 | イベント編集 | `EventEditDialog` | `update_event` | タイトル・コメントを編集用パスワードで更新 |
-| 共有 | `EventShareDialog` | — | 現在の URL を表示・クリップボードコピー |
+| 共有 | `EventShareDialog` | — | 共有 URL（→ [event-create.md](event-create.md#作成完了ダイアログcomponentseventcreateddialogtsx)）を表示・クリップボードコピー |
 | イベント削除 | `EventDeleteWarningDialog` → `EventDeleteDialog` | `delete_event` | 先に警告（回答者数と取り消せない旨）を出し、「削除に進む」でパスワード入力へ。イベント一式を削除し、成功で `/` へ遷移 |
 | 参加者削除 | `UserDeletePickerDialog` | `delete_user` | 上記参照 |
 

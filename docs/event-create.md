@@ -8,7 +8,7 @@
 
 | 項目 | フィールド | 必須 | ルール |
 |---|---|---|---|
-| イベント名 | `title` | ○ | 1〜10 文字 |
+| イベント名 | `title` | ○ | 1〜18 文字 |
 | 編集用パスワード | `password` | ○ | 3〜12 文字。イベントの編集・削除時に必要 |
 | コメント | `comment` | — | 200 文字以内（文字数カウンタ表示） |
 | 候補日 | `candidates` | ○ | 1 件以上。各候補は開始時刻 < 終了時刻（`superRefine` で検証） |
@@ -36,6 +36,6 @@
 
 ## 作成完了ダイアログ（`components/EventCreatedDialog.tsx`）
 
-- 共有 URL `${origin}/event/${eventId}` を表示する。
+- 共有 URL `${origin}/event/${eventId}?openExternalBrowser=1` を表示する（`lib/eventShareUrl.ts`）。クエリは LINE から外部ブラウザで開かせるためのもので、アプリ側では読まない。
 - クリップボードコピー（コピー後 1 秒間チェックマーク表示）。
 - 「ページへ進む」で `/event/${eventId}` に遷移する。

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Field, FieldError, FieldLabel, FieldSet } from '@/components/ui/field';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -23,6 +23,7 @@ interface DialogProps {
 function UserDeletePickerDialog({ eventId, data, open, onOpenChange }: DialogProps) {
   const [userId, setUserId] = useState('');
   const deleteUser = useDeleteUser(eventId);
+  const passwordId = useId();
   const { password, setPassword, isSubmitting, errorMsg, canSubmit, confirm } = usePasswordConfirm({
     open,
   });
@@ -62,8 +63,9 @@ function UserDeletePickerDialog({ eventId, data, open, onOpenChange }: DialogPro
     >
       <FieldSet className="mb-5 w-full">
         <Field data-invalid={!!errorMsg}>
-          <FieldLabel>編集用パスワード</FieldLabel>
+          <FieldLabel htmlFor={passwordId}>編集用パスワード</FieldLabel>
           <Input
+            id={passwordId}
             autoFocus
             value={password}
             onChange={(e) => setPassword(e.target.value)}
