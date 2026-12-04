@@ -13,7 +13,7 @@ import ResponsesInfo from './responses/ResponsesInfo';
 import ExtractPanel from './extract/ExtractPanel';
 import { ExtractSlotsProvider } from './extract/ExtractSlotsContext';
 import EventSideNav from './sidebar/EventSideNav';
-import { SECTION_IDS } from '@/features/event-detail/lib/anchors';
+import { PAGE_END_ID, SECTION_IDS } from '@/features/event-detail/lib/anchors';
 
 export default function EventContainer({ eventId }: { eventId: string }) {
   const { data, isLoading, isError, error } = useEvent(eventId);
@@ -66,6 +66,8 @@ export default function EventContainer({ eventId }: { eventId: string }) {
             <ExtractPanel eventId={eventId} />
           </section>
         </ExtractSlotsProvider>
+
+        <div id={PAGE_END_ID} aria-hidden="true" className="h-px" />
       </div>
     </div>
   );
