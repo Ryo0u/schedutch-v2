@@ -1,66 +1,52 @@
-import { useCallback, useState } from 'react';
 import type { ResponseStatus } from '@/features/event-detail/types';
 import type { ResponseFormValue } from '@/features/event-detail/schema';
 
 type DraggableField = ResponseFormValue;
 
 /**
+ * 塗れるセル（data-index を持つ要素）のインデックスを返す。セル以外なら null。
+ * sonner のトーストも data-index を持つため、コンテナ内の要素に限る。
+ */
+function findSlotIndex(container: Element, element: Element | null): number | null {
+  const cell = element?.closest('[data-index]');
+  return cell && container.contains(cell) ? Number(cell.getAttribute('data-index')) : null;
+}
+
+/**
  * ResponsesFieldsのドラッグ塗り入力を集約する。
- * PC（mouse）とスマホ（touch）どちらも内部の単一 applyToSlot(index) 経由で更新する。
+ * マウス・タッチ・ペンを Pointer Events で共通に扱う。
  */
 export function useResponseDrag<T extends DraggableField>(
   fields: T[],
   update: (index: number, value: T) => void,
   currentState: ResponseStatus,
 ) {
-  const [isDragging, setIsDragging] = useState(false);
-
-  const applyToSlot = useCallback(
-    (index: number) => {
-      const field = fields[index];
-      if (!field) return;
-      update(index, { ...field, status: currentState });
-    },
-    [fields, update, currentState],
-  );
-
-  const stopDragging = () => setIsDragging(false);
+  const applyToSlot = (index: number) => {
+    const field = fields[index];
+    // pointermove は同じセルの中でも発火し続けるため、変化がなければ更新しない
+    if (!field || field.status === currentState) return;
+    update(index, { ...field, status: currentState });
+  };
 
   const containerHandlers = {
-    onMouseUp: stopDragging,
-    onMouseLeave: stopDragging,
-    onTouchEnd: stopDragging,
-    onTouchCancel: stopDragging,
-  };
+    onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
+      if (e.button !== 0) return;
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (!isDragging) return;
+      // コンテナ内にはボタンもある。キャプチャすると click を奪うため、セルを押したときだけ始める
+      const index = findSlotIndex(e.currentTarget, e.target as Element);
+      if (index === null) return;
 
-    const touch = e.touches[0];
-    if (!touch) return;
-    const element = document.elementFromPoint(touch.clientX, touch.clientY);
-    const tdElement = element?.closest('[data-index]');
-    if (!tdElement) return;
-
-    applyToSlot(Number(tdElement.getAttribute('data-index')));
-  };
-
-  const cellHandlers = (index: number) => ({
-    onMouseDown: (e: React.MouseEvent) => {
-      e.preventDefault();
-      setIsDragging(true);
+      e.currentTarget.setPointerCapture(e.pointerId);
       applyToSlot(index);
     },
-    onMouseEnter: () => {
-      if (isDragging) applyToSlot(index);
-    },
-    onTouchStart: () => {
-      setIsDragging(true);
-      applyToSlot(index);
-    },
-  });
+    onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
+      if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
 
-  return { containerHandlers, handleTouchMove, cellHandlers };
+      // キャプチャ中の target は常にコンテナになるため、座標からセルを特定する
+      const index = findSlotIndex(e.currentTarget, document.elementFromPoint(e.clientX, e.clientY));
+      if (index !== null) applyToSlot(index);
+    },
+  };
+
+  return { containerHandlers };
 }
-
-export type ResponseCellHandlers = ReturnType<typeof useResponseDrag>['cellHandlers'];

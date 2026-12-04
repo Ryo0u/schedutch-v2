@@ -58,7 +58,7 @@
 - スマホ（`components/form/ResponsesDayFields.tsx`）: 1 日ずつ、30 分 1 行で縦に並べる。候補の時間範囲外の行は描画しない。塗るセルは `touch-none` でなぞり操作に使うため、縦スクロールは左の時刻ラベル列か右の余白で行う。
   - 候補日が 2 日以上のときは `components/form/CandidateDaySwitchActions.tsx` で日付を切り替える。前日・翌日ボタンのほか、日付ラベルから Popover のカレンダーを開いて任意の候補日へ移動できる（候補日以外は選択不可。サイドナビのカレンダーと `lib/candidateDates.ts` を共用）。
   - 候補日が 2 日以上のときは「一覧を見る」で、入力の途中でもいつでも全日の縮小グリッド（`ResponsesOverviewList.tsx`）を開ける。行をタップするとその日の入力に移る。
-- PC はマウスドラッグ、スマホはタッチスワイプ（`elementFromPoint` + `data-index` でセル特定）で連続して塗れる。
+- マウス・タッチ・ペンのいずれも、セルを押してなぞると連続して塗れる（Pointer Events。`elementFromPoint` + `data-index` でセル特定）。グリッドの外に出ても、離すまでは戻れば続きを塗れる。
 - 表示の切り替えは `ResponsesFields.tsx` が行い、フォームの状態（`responses`）・塗り操作（`useResponseDrag`）・下書きは画面幅によらず共通。
 
 ## 参加者の編集・削除

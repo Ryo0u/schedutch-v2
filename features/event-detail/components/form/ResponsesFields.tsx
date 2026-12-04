@@ -41,22 +41,13 @@ function ResponsesFields<T extends FormWithResponses>({ control, data }: Respons
   const isMobile = useDeviceType() === 'mobile';
 
   const responseMap = buildResponseSlotMap(fields);
-  const { containerHandlers, handleTouchMove, cellHandlers } = useResponseDrag(
-    fields,
-    update,
-    currentState,
-  );
+  const { containerHandlers } = useResponseDrag(fields, update, currentState);
 
   if (!isMobile) {
     return (
       <div className="w-full select-none" {...containerHandlers}>
         <StatusToggle value={currentState} onChange={setCurrentState} />
-        <ResponsesGridFields
-          candidates={data.candidates}
-          responseMap={responseMap}
-          cellHandlers={cellHandlers}
-          onTouchMove={handleTouchMove}
-        />
+        <ResponsesGridFields candidates={data.candidates} responseMap={responseMap} />
       </div>
     );
   }
@@ -111,12 +102,7 @@ function ResponsesFields<T extends FormWithResponses>({ control, data }: Respons
         </div>
       )}
       <StatusToggle value={currentState} onChange={setCurrentState} />
-      <ResponsesDayFields
-        candidateId={activeCandidateId}
-        responseMap={responseMap}
-        cellHandlers={cellHandlers}
-        onTouchMove={handleTouchMove}
-      />
+      <ResponsesDayFields candidateId={activeCandidateId} responseMap={responseMap} />
     </div>
   );
 }
