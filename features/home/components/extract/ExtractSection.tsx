@@ -22,7 +22,7 @@ export default function ExtractSection() {
               {CONDITIONS.map((c, i) => (
                 <li
                   key={c}
-                  className={`border-foreground/70 bg-secondary text-secondary-foreground dark:border-foreground/25 rounded-full border-2 px-4 py-2 text-sm shadow-[2px_2px_0_var(--shadow-ink)] ${
+                  className={`border-foreground/70 bg-accent text-accent-foreground dark:border-foreground/25 rounded-full border-2 px-4 py-2 text-sm shadow-[2px_2px_0_var(--shadow-ink)] ${
                     i % 3 === 0 ? '-rotate-1' : i % 3 === 1 ? 'rotate-1' : ''
                   }`}
                 >
