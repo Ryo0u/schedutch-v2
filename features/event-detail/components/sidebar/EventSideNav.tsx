@@ -24,8 +24,8 @@ export default function EventSideNav({ eventId }: { eventId: string }) {
   const isResponsesActive =
     activeId === SECTION_IDS.responsesInfo || candidateIds.includes(activeId);
 
-  const handleClick = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const handleCandidateClick = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
   };
 
   return (
@@ -46,20 +46,24 @@ export default function EventSideNav({ eventId }: { eventId: string }) {
                 id === SECTION_IDS.responsesInfo && 'justify-between gap-1',
               )}
             >
-              <button
-                onClick={() => handleClick(id)}
+              <a
+                href={`#${id}`}
+                aria-current={isActive ? 'true' : undefined}
                 className={cn(
-                  'cursor-pointer text-left text-base transition-colors',
+                  'text-base transition-colors',
                   isActive
                     ? 'text-primary font-semibold'
                     : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {label}
-              </button>
+              </a>
 
               {id === SECTION_IDS.responsesInfo && (
                 <button
+                  type="button"
+                  aria-label="候補日一覧"
+                  aria-expanded={isResponsesOpen}
                   onClick={() => setIsResponsesOpen((prev) => !prev)}
                   className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
                 >
@@ -74,7 +78,7 @@ export default function EventSideNav({ eventId }: { eventId: string }) {
               <CandidateList
                 candidates={data.candidates}
                 activeId={activeId}
-                onClickCandidate={handleClick}
+                onClickCandidate={handleCandidateClick}
               />
             )}
           </div>

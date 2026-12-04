@@ -17,7 +17,7 @@
 | 予定一覧 | `components/responses/ResponsesInfo.tsx` | 全員の回答をグリッド表示 |
 | 予定抽出 | `components/extract/ExtractPanel.tsx` | 条件抽出（→ [extract.md](extract.md)） |
 
-予定一覧・予定抽出は `ExtractSlotsProvider`（Context）で包まれ、抽出結果のハイライト状態を共有する。画面幅 lg 以上ではサイドナビ（`EventSideNav`）を表示する。本文と同じ `flex` コンテナ内で `sticky` 配置され、本文の左に並ぶ。
+予定一覧・予定抽出は `ExtractSlotsProvider`（Context）で包まれ、抽出結果のハイライト状態を共有する。画面幅 lg 以上ではサイドナビ（`EventSideNav`）を表示する。本文と同じ `flex` コンテナ内で `sticky` 配置され、本文の左に並ぶ。項目は各セクションへのページ内リンクで、現在地は `IntersectionObserver` で判定する（`sidebar/hooks/useNavScroll.ts`）。ヘッダー直下の帯に入っている一番上のセクション・候補日を現在地とし、ページ末尾では「集計・抽出」を現在地とする。
 
 サイドナビの「予定一覧」アコーディオンを開くと、候補日一覧を `CandidateList.tsx` がカレンダー形式（`components/ui/calendar.tsx`）で表示する。候補日以外の日付は選択不可、スクロール中の現在アクティブな候補日はハイライトされ表示月も自動追従する。候補日をクリックすると該当セクションへ `scrollIntoView` する。
 
