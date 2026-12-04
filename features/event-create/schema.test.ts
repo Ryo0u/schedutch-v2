@@ -18,12 +18,12 @@ describe('eventCreateFormSchema', () => {
       expect(eventCreateFormSchema.safeParse({ ...validData, title: '' }).success).toBe(false);
     });
 
-    it('10文字は許可し、11文字を拒否する', () => {
+    it('18文字は許可し、19文字を拒否する', () => {
       expect(
-        eventCreateFormSchema.safeParse({ ...validData, title: 'あ'.repeat(10) }).success,
+        eventCreateFormSchema.safeParse({ ...validData, title: 'あ'.repeat(18) }).success,
       ).toBe(true);
       expect(
-        eventCreateFormSchema.safeParse({ ...validData, title: 'あ'.repeat(11) }).success,
+        eventCreateFormSchema.safeParse({ ...validData, title: 'あ'.repeat(19) }).success,
       ).toBe(false);
     });
   });
