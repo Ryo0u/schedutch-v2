@@ -17,18 +17,20 @@ import {
   InputGroupInput,
 } from '@/components/ui/input-group';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
+import { buildEventShareUrl } from '@/lib/eventShareUrl';
 
 interface DialogProps {
+  eventId: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-function EventShareDialog({ open, onOpenChange }: DialogProps) {
+function EventShareDialog({ eventId, open, onOpenChange }: DialogProps) {
   const { copied, copy } = useCopyToClipboard();
 
-  // サイドナビで移動すると URL に #セクション名 が付くため、共有する URL には含めない
+  // サイドナビで移動すると URL に #セクション名 が付くため、表示中の URL は使わない
   const eventUrl =
-    typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '';
+    typeof window !== 'undefined' ? buildEventShareUrl(window.location.origin, eventId) : '';
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

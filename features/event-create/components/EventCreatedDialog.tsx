@@ -12,6 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
+import { buildEventShareUrl } from '@/lib/eventShareUrl';
 
 interface EventCreatedDialogProps {
   open: boolean;
@@ -23,7 +24,7 @@ function EventCreatedDialog({ open, onChangeOpen, eventId }: EventCreatedDialogP
   const router = useRouter();
   const { copied, copy } = useCopyToClipboard();
 
-  const eventUrl = eventId ? `${window.location.origin}/event/${eventId}` : '';
+  const eventUrl = eventId ? buildEventShareUrl(window.location.origin, eventId) : '';
 
   return (
     <AlertDialog open={open} onOpenChange={onChangeOpen}>
