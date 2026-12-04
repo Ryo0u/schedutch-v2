@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
@@ -19,6 +20,7 @@ interface UserDeleteDialogProps {
 
 function UserDeleteDialog({ eventId, data, open, onOpenChange }: UserDeleteDialogProps) {
   const deleteUser = useDeleteUser(eventId);
+  const passwordId = useId();
   const { password, setPassword, isSubmitting, errorMsg, canSubmit, confirm } = usePasswordConfirm({
     open,
   });
@@ -50,8 +52,9 @@ function UserDeleteDialog({ eventId, data, open, onOpenChange }: UserDeleteDialo
       submitDisabled={!canSubmit}
     >
       <Field className="mb-5" data-invalid={!!errorMsg}>
-        <FieldLabel>パスワード</FieldLabel>
+        <FieldLabel htmlFor={passwordId}>パスワード</FieldLabel>
         <Input
+          id={passwordId}
           autoFocus
           value={password}
           onChange={(e) => setPassword(e.target.value)}

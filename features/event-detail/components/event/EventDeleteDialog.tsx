@@ -1,5 +1,6 @@
+import { useId } from 'react';
 import { Input } from '@/components/ui/input';
-import { Field, FieldError } from '@/components/ui/field';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { useDeleteEvent } from '@/features/event-detail/hooks/useEventMutations';
@@ -17,6 +18,7 @@ interface DialogProps {
 function EventDeleteDialog({ open, onOpenChange, data }: DialogProps) {
   const router = useRouter();
   const deleteEvent = useDeleteEvent();
+  const passwordId = useId();
   const { password, setPassword, isSubmitting, errorMsg, canSubmit, confirm } = usePasswordConfirm({
     open,
   });
@@ -41,12 +43,13 @@ function EventDeleteDialog({ open, onOpenChange, data }: DialogProps) {
       isSubmitting={isSubmitting}
       submitDisabled={!canSubmit}
     >
-      <Field className="mb-5">
+      <Field className="mb-5" data-invalid={!!errorMsg}>
+        <FieldLabel htmlFor={passwordId}>編集用パスワード</FieldLabel>
         <Input
+          id={passwordId}
           autoFocus
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="......."
           aria-invalid={!!errorMsg}
         />
         {errorMsg && <FieldError errors={[{ message: errorMsg }]} />}
