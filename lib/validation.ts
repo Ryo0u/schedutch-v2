@@ -1,6 +1,8 @@
 import * as z from 'zod';
 
-export const TITLE_MAX_LENGTH = 10;
+// イベント詳細の見出し（36px）がスマホ幅（全角9文字/行）で2行に収まる長さ。
+// DB の events_title_length と対応させること
+export const TITLE_MAX_LENGTH = 18;
 export const PASSWORD_MIN_LENGTH = 3;
 export const PASSWORD_MAX_LENGTH = 12;
 export const EVENT_COMMENT_MAX_LENGTH = 200;

@@ -13,7 +13,7 @@
 | 列 | 型 | 制約 |
 |---|---|---|
 | id | uuid | PK, default `uuid_generate_v4()` |
-| title | text | NOT NULL, CHECK (1〜10 文字) |
+| title | text | NOT NULL, CHECK (1〜18 文字) |
 | comment | text | CHECK (200 文字以内) |
 | password_digest | text | クライアントには配信しない |
 | created_at | timestamptz | default `now()` |

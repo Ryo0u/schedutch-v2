@@ -36,7 +36,7 @@ function EventInfo({ eventId }: EventInfoProps) {
 
   return (
     <div className="mt-5 flex flex-col gap-2">
-      <h1 className="text-foreground border-primary border-l-[3px] pl-4 text-4xl leading-tight font-black tracking-tight">
+      <h1 className="text-foreground border-primary border-l-[3px] pl-4 text-4xl leading-tight font-black tracking-tight wrap-anywhere">
         {data.title}
       </h1>
       {data.comment && (

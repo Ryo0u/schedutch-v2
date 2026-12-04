@@ -70,9 +70,12 @@ describe('eventEditFormSchema', () => {
     expect(eventEditFormSchema.safeParse(validEvent).success).toBe(true);
   });
 
-  it('titleは1〜10文字', () => {
+  it('titleは1〜18文字', () => {
     expect(eventEditFormSchema.safeParse({ ...validEvent, title: '' }).success).toBe(false);
-    expect(eventEditFormSchema.safeParse({ ...validEvent, title: 'あ'.repeat(11) }).success).toBe(
+    expect(eventEditFormSchema.safeParse({ ...validEvent, title: 'あ'.repeat(18) }).success).toBe(
+      true,
+    );
+    expect(eventEditFormSchema.safeParse({ ...validEvent, title: 'あ'.repeat(19) }).success).toBe(
       false,
     );
   });
