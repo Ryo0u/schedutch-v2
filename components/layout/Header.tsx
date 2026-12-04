@@ -5,12 +5,22 @@ import { useTheme } from 'next-themes';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { useIsClient } from '@/hooks/useIsClient';
 import { cn } from '@/lib/utils';
 
 function Header() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, systemTheme, setTheme } = useTheme();
+  // サーバーではテーマが分からないため、ハイドレーション後に aria-pressed へ反映する
+  const isClient = useIsClient();
+  const isDark = isClient && resolvedTheme === 'dark';
   const pathname = usePathname();
   const isLP = pathname === '/';
+
+  const toggleTheme = () => {
+    const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
+    // OS の設定と同じテーマに戻す操作で固定すると、以後 OS の設定変更に追従しなくなる
+    setTheme(nextTheme === systemTheme ? 'system' : nextTheme);
+  };
 
   return (
     <header className="bg-background/80 sticky top-0 z-50 border-b backdrop-blur-md">
@@ -45,14 +55,10 @@ function Header() {
             </div>
           )}
 
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          >
+          <Button variant="ghost" size="icon" aria-pressed={isDark} onClick={toggleTheme}>
             <Sun className="h-4 w-4 scale-100 rotate-0 transition-all motion-reduce:transition-none dark:scale-0 dark:-rotate-90" />
             <Moon className="absolute h-4 w-4 scale-0 rotate-90 transition-all motion-reduce:transition-none dark:scale-100 dark:rotate-0" />
-            <span className="sr-only">テーマ切り替え</span>
+            <span className="sr-only">ダークモード</span>
           </Button>
 
           {/* LP 以外では各画面の主操作（回答する等）より目立たせないよう控えめにする */}
