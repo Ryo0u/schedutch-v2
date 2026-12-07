@@ -1,7 +1,7 @@
 # SCHEDUTCH (スケダッチ)
 
 ### ログイン不要の日程調整ツール
-**サービスURL** https://schedutch-v2.vercel.app/
+**サービスURL** https://schedutch.vercel.app/
 
 ## 概要
 SCHEDUTCHは、大量の日程調整を一瞬で完結させるためのWebアプリケーションです。
