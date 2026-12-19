@@ -98,9 +98,9 @@ RPC は、クライアントがユーザーの取るべき行動で分類でき�
 | 状態 | 保持期間 | 起点 |
 |---|---|---|
 | 回答者ゼロ | 60 日 | `events.created_at` |
-| 回答者あり | 30 日 | `max(users.updated_at)`（最終アクティビティ） |
+| 回答者あり | 60 日 | `max(users.updated_at)`（最終アクティビティ） |
 
-日数は `features/event-detail/lib/deletion.ts` の `EVENT_RETENTION_DAYS_*` と RPC の `interval` を対応させる。イベント詳細画面（`EventInfo`）は同じロジックで削除予定日を表示する。
+保持期間の定義は DB の `event_scheduled_deletion_at(event_id)`（内部用・直接は呼べない）だけにある。`delete_expired_events` の削除判定と、`get_event` が返す `scheduled_deletion_at`（イベント詳細画面の削除予定日表示）の両方がこれを参照する。日数を変えるときはこの関数だけを直す。
 
 Cron 経路は `CRON_SECRET`（Vercel が Cron リクエストに付与する Bearer トークンを検証）と `SUPABASE_SERVICE_ROLE_KEY`（`service_role` 限定 RPC を叩くため）を使う。
 

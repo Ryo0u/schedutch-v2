@@ -190,6 +190,10 @@ export type Database = {
         Args: { p_password: string; p_user_id: string }
         Returns: undefined
       }
+      event_scheduled_deletion_at: {
+        Args: { p_event_id: string }
+        Returns: string
+      }
       get_event: { Args: { p_event_id: string }; Returns: Json }
       get_event_title: { Args: { p_event_id: string }; Returns: string }
       save_user_responses: {
