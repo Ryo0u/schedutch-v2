@@ -45,7 +45,7 @@ function UserComment({ comment }: UserCommentProps) {
       <PopoverContent align="start">
         <PopoverHeader>
           <PopoverTitle>コメント</PopoverTitle>
-          <PopoverDescription>{comment}</PopoverDescription>
+          <PopoverDescription className="whitespace-pre-wrap">{comment}</PopoverDescription>
         </PopoverHeader>
       </PopoverContent>
     </Popover>
