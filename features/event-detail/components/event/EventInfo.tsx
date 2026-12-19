@@ -29,10 +29,7 @@ function EventInfo({ eventId }: EventInfoProps) {
   if (!data) return null;
 
   const dateRange = formatDateRange(data.candidates.map((c) => c.start_time));
-  const deletionInfo = getEventDeletionInfo({
-    createdAt: data.created_at,
-    userUpdatedAts: data.users.map((u) => u.updated_at),
-  });
+  const deletionInfo = getEventDeletionInfo(data.scheduled_deletion_at);
 
   return (
     <div className="mt-5 flex flex-col gap-2">
@@ -49,21 +46,19 @@ function EventInfo({ eventId }: EventInfoProps) {
         <span aria-hidden>·</span>
         <span>回答済み {data.users.length}人</span>
       </p>
-      {deletionInfo && (
-        // 知らないうちに回答が消えるのを防ぐため、削除が近いときは警告色で目立たせる。
-        // ダークの destructive は背景に対して 4.37:1 なので、太字にして HIG の基準（太字は 3:1）を満たす
-        <p
-          className={cn(
-            'flex items-center gap-1.5 pl-4 text-xs',
-            isDeletionSoon(deletionInfo.daysLeft)
-              ? 'text-destructive font-bold'
-              : 'text-muted-foreground',
-          )}
-        >
-          <Clock className="size-3.5 shrink-0" aria-hidden />
-          {formatDeletionNotice(deletionInfo.deletionDate, deletionInfo.daysLeft)}
-        </p>
-      )}
+      {/* 知らないうちに回答が消えるのを防ぐため、削除が近いときは警告色で目立たせる。
+          ダークの destructive は背景に対して 4.37:1 なので、太字にして HIG の基準（太字は 3:1）を満たす */}
+      <p
+        className={cn(
+          'flex items-center gap-1.5 pl-4 text-xs',
+          isDeletionSoon(deletionInfo.daysLeft)
+            ? 'text-destructive font-bold'
+            : 'text-muted-foreground',
+        )}
+      >
+        <Clock className="size-3.5 shrink-0" aria-hidden />
+        {formatDeletionNotice(deletionInfo.deletionDate, deletionInfo.daysLeft)}
+      </p>
     </div>
   );
 }
