@@ -27,9 +27,10 @@ export type User = Omit<Tables<'users'>, 'event_id' | 'comment' | 'password_dige
   responses: Response[];
 };
 
-// created_at は自動削除予定日の表示に使うため保持する（Row 型では nullable）。
+// scheduled_deletion_at は get_event が付与する自動削除予定日時（events の列ではない）。
 export type EventData = Omit<Tables<'events'>, 'comment' | 'password_digest'> & {
   comment: string;
+  scheduled_deletion_at: string;
   candidates: Candidate[];
   users: User[];
 };
